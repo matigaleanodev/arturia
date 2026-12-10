@@ -43,3 +43,7 @@ Every value is validated before a browser starts, and errors name the variable, 
 ## Integrated run with the API
 
 `tests/e2e/chat-real-api.spec.ts` and the `integrated` Angular configuration run the web client against a local Arturia API on loopback. They are started from the API checkout (`npm run verify:integrated` with `ARTURIA_WEB_DIR` pointing to this repository), which provides the API origin and sets `ARTURIA_INTEGRATED=1`. `npm run test:e2e` skips this spec.
+
+## Continuous integration
+
+[`ci.yml`](../.github/workflows/ci.yml) (`verify`) runs the new dependency review, the CI/CD script tests and `npm run verify` on pull requests to `dev` and `main`, and on pushes to `dev`. [`branch-policy.yml`](../.github/workflows/branch-policy.yml) validates the branch flow. After merging into `main`, [`release.yml`](../.github/workflows/release.yml) publishes the version and [`sync-dev.yml`](../.github/workflows/sync-dev.yml) syncs `dev`.

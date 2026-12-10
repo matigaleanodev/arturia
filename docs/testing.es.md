@@ -43,3 +43,7 @@ Todos los valores se validan antes de abrir el navegador, y los errores nombran 
 ## Ejecución integrada con la API
 
 `tests/e2e/chat-real-api.spec.ts` y la configuración Angular `integrated` ejecutan el cliente web contra una Arturia API local en loopback. Se inician desde el checkout de la API (`npm run verify:integrated` con `ARTURIA_WEB_DIR` apuntando a este repositorio), que provee el origen de la API y define `ARTURIA_INTEGRATED=1`. `npm run test:e2e` omite esta spec.
+
+## Integración continua
+
+[`ci.yml`](../.github/workflows/ci.yml) (`verify`) ejecuta revisión de dependencias nuevas, las pruebas de los scripts de CI/CD y `npm run verify` en pull requests hacia `dev` y `main`, y en pushes a `dev`. [`branch-policy.yml`](../.github/workflows/branch-policy.yml) valida el flujo de ramas. Al integrar en `main`, [`release.yml`](../.github/workflows/release.yml) publica la versión y [`sync-dev.yml`](../.github/workflows/sync-dev.yml) sincroniza `dev`.
