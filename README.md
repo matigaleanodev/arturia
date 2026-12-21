@@ -26,10 +26,12 @@ Arturia is an open-source, self-hosted personal assistant you can use as a base 
 
 ## How it fits together
 
+<a href="https://matiasgaleano.dev/architecture/arturia/en">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/arturia-web-en-dark.svg">
   <img src="docs/assets/architecture/arturia-web-en-light.svg" alt="How the Arturia web client fits with hosting, Amazon Cognito and Arturia API" width="100%">
 </picture>
+</a>
 
 The client talks only to Arturia API and to the Cognito hosted UI. The hosting, the API and the user pool are defined in [Arturia API](https://github.com/matigaleanodev/arturia-api). See [Architecture](docs/architecture.md) for the structure and design decisions.
 

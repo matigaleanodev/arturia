@@ -26,10 +26,12 @@ Arturia es un asistente personal autoalojado y de código abierto que podés usa
 
 ## Cómo se integra
 
+<a href="https://matiasgaleano.dev/architecture/arturia/es">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/arturia-web-es-dark.svg">
   <img src="docs/assets/architecture/arturia-web-es-light.svg" alt="Cómo se integra el cliente web de Arturia con el hosting, Amazon Cognito y Arturia API" width="100%">
 </picture>
+</a>
 
 El cliente se comunica solo con Arturia API y con la interfaz alojada de Cognito. El hosting, la API y el grupo de usuarios se definen en [Arturia API](https://github.com/matigaleanodev/arturia-api). Consultá [Arquitectura](docs/architecture.es.md) para ver la estructura y las decisiones de diseño.
 
