@@ -1,4 +1,7 @@
-# Arturia
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-es-dark.svg">
+  <img src="docs/assets/banner-es-light.svg" alt="Arturia, asistente personal" width="100%">
+</picture>
 
 [![Validate](https://github.com/matigaleanodev/arturia/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/matigaleanodev/arturia/actions/workflows/ci.yml)
 [![Angular 22](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/overview)
@@ -8,17 +11,33 @@
 
 [English](README.md)
 
-Arturia es un asistente personal autoalojado y de código abierto que podés usar como base para crear el tuyo. Este repositorio contiene el cliente web en Angular. La interfaz está en español.
+Arturia es un asistente personal autoalojado y de código abierto que podés usar como base para crear el tuyo. Este repositorio contiene el cliente web en Angular: iniciás sesión, elegís un ámbito y conversás con respuestas que llegan a medida que se escriben. La interfaz está en español.
 
-## Características
+## Qué hace
 
-- Inicio y cierre de sesión mediante Amazon Cognito.
-- Chat en los ámbitos Personal y Laboral, cada uno con su historial. El navegador recuerda el último ámbito.
-- Respuestas en streaming mediante Server-Sent Events, con reanudación, respaldo por snapshot y cancelación.
-- Renderizado seguro de un subconjunto de Markdown en las respuestas.
-- Temas claro, oscuro y del sistema.
-- Configuración en tiempo de ejecución mediante `/config.json` para reutilizar el mismo build en cada despliegue.
-- Modo fixtures con una conversación sintética que no necesita backend.
+- **Ámbitos Personal y Laboral:** cada ámbito tiene su propio historial de conversaciones, y el navegador vuelve a abrir el último que usaste.
+- **Respuestas en streaming:** el texto llega mediante Server-Sent Events, se reanuda si se corta la conexión, recurre a un snapshot y se puede detener en cualquier momento.
+- **Markdown seguro:** las respuestas muestran un subconjunto de Markdown a partir de un árbol, nunca como HTML crudo.
+- **Inicio de sesión con Amazon Cognito:** interfaz alojada con el flujo de código de autorización y PKCE, más un código de verificación.
+- **Saber y Saber Alter:** temas claro y oscuro, o el del dispositivo.
+- **Escritorio y móvil:** barra lateral colapsable en pantallas anchas y menú desplegable en las chicas.
+- **Un solo build para cada despliegue:** cada despliegue publica su propio `/config.json`.
+- **Modo fixtures:** una conversación sintética que funciona sin backend.
+
+## Cómo se integra
+
+```mermaid
+flowchart LR
+  browser["Cliente web de Arturia<br/>(este repositorio)"]
+  hosting["S3 + CloudFront<br/>hosting estático"]
+  cognito["Amazon Cognito<br/>interfaz alojada"]
+  api["Arturia API<br/>REST + SSE"]
+  hosting -- "sirve el build y /config.json" --> browser
+  browser -- "inicio de sesión con PKCE" --> cognito
+  browser -- "conversaciones y turnos" --> api
+```
+
+El cliente se comunica solo con Arturia API y con la interfaz alojada de Cognito. El hosting, la API y el grupo de usuarios se definen en [Arturia API](https://github.com/matigaleanodev/arturia-api). Consultá [Arquitectura](docs/architecture.es.md) para ver la estructura y las decisiones de diseño.
 
 ## Stack tecnológico
 
@@ -47,7 +66,7 @@ Para conectar tu propia API, serví la aplicación mediante HTTPS y publicá `/c
 
 ## Repositorio complementario
 
-- [Arturia API](https://github.com/matigaleanodev/arturia-api)
+- [Arturia API](https://github.com/matigaleanodev/arturia-api): API serverless e infraestructura en AWS.
 
 ## Autoría y licencia
 

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t">
+  <title id="t">Arturia, asistente personal</title>
+  <rect width="1280" height="320" fill="#f6f7fb"/>
+  <g fill="none" stroke="#cdd6e4" stroke-width="2" stroke-linejoin="round" opacity="0.7">
+    <path d="M1130 -40 1290 160 1130 360 970 160Z"/>
+  </g>
+  <g transform="translate(416 88) scale(6)" fill="none" stroke-linejoin="round">
+    <path d="M12 2.75 19.75 12 12 21.25 4.25 12Z" stroke="#c5a45d" stroke-width="1.4"/>
+    <path d="M12 7v10" stroke="#24458c" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <g font-family="'Segoe UI Variable Display','Segoe UI','Ubuntu Sans',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+    <text x="592" y="172" font-size="88" font-weight="650" letter-spacing="-1.76" fill="#202b40">Arturia</text>
+    <text x="595" y="222" font-size="30" fill="#4d5b73">Asistente personal</text>
+  </g>
+</svg>
