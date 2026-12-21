@@ -1,4 +1,7 @@
-# Arturia
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-en-dark.svg">
+  <img src="docs/assets/banner-en-light.svg" alt="Arturia, personal assistant" width="100%">
+</picture>
 
 [![Validate](https://github.com/matigaleanodev/arturia/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/matigaleanodev/arturia/actions/workflows/ci.yml)
 [![Angular 22](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/overview)
@@ -8,17 +11,33 @@
 
 [Español](README.es.md)
 
-Arturia is an open-source, self-hosted personal assistant you can use as a base for your own. This repository contains the Angular web client. Its interface is in Spanish.
+Arturia is an open-source, self-hosted personal assistant you can use as a base for your own. This repository contains the Angular web client: you sign in, pick a scope and chat with replies that stream in as they are written. Its interface is in Spanish.
 
-## Features
+## What it does
 
-- Sign-in and sign-out through Amazon Cognito.
-- Personal and Work chat scopes with separate conversation histories. The browser remembers the last scope.
-- Streamed replies over Server-Sent Events, with resumption, snapshot fallback and cancellation.
-- Safe rendering of a Markdown subset in replies.
-- Light, dark and system themes.
-- Runtime configuration through `/config.json` so a single build serves every deployment.
-- Fixture mode with a synthetic conversation that needs no backend.
+- **Personal and Work scopes:** each scope keeps its own conversation history, and the browser reopens the last one you used.
+- **Streamed replies:** text arrives over Server-Sent Events, resumes after a dropped connection, falls back to a snapshot and can be stopped at any time.
+- **Safe Markdown:** replies render a Markdown subset from a parsed tree, never as raw HTML.
+- **Sign-in with Amazon Cognito:** hosted UI with the authorization code flow and PKCE, plus a verification code.
+- **Saber and Saber Alter:** light and dark themes, or follow the device.
+- **Desktop and mobile:** collapsible sidebar on wide screens and a drawer on small ones.
+- **One build for every deployment:** each deployment publishes its own `/config.json`.
+- **Fixture mode:** a synthetic conversation that runs without a backend.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  browser["Arturia web client<br/>(this repository)"]
+  hosting["S3 + CloudFront<br/>static hosting"]
+  cognito["Amazon Cognito<br/>hosted UI"]
+  api["Arturia API<br/>REST + SSE"]
+  hosting -- "serves the build and /config.json" --> browser
+  browser -- "sign-in with PKCE" --> cognito
+  browser -- "conversations and turns" --> api
+```
+
+The client talks only to Arturia API and to the Cognito hosted UI. The hosting, the API and the user pool are defined in [Arturia API](https://github.com/matigaleanodev/arturia-api). See [Architecture](docs/architecture.md) for the structure and design decisions.
 
 ## Tech stack
 
@@ -47,7 +66,7 @@ To connect to your own API, serve the app over HTTPS and publish `/config.json` 
 
 ## Companion repository
 
-- [Arturia API](https://github.com/matigaleanodev/arturia-api)
+- [Arturia API](https://github.com/matigaleanodev/arturia-api): serverless API and AWS infrastructure.
 
 ## Author and license
 
