@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cómo se integra el cliente web de Arturia",
+    "locale": "es",
+    "output": "arturia-web-es.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "hosting",
+      "type": "cloud",
+      "label": "Hosting estático",
+      "sublabel": "S3 + CloudFront"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Cliente web de Arturia",
+      "sublabel": "SPA Angular · este repositorio"
+    },
+    {
+      "id": "cognito",
+      "type": "security",
+      "label": "Amazon Cognito",
+      "sublabel": "UI alojada con PKCE"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Arturia API",
+      "sublabel": "REST + SSE"
+    }
+  ],
+  "connections": [
+    {
+      "id": "serve",
+      "from": "hosting",
+      "to": "web",
+      "label": "Build + /config.json"
+    },
+    {
+      "id": "signin",
+      "from": "web",
+      "to": "cognito",
+      "label": "Iniciar sesión",
+      "variant": "security"
+    },
+    {
+      "id": "token",
+      "from": "cognito",
+      "to": "web",
+      "label": "Token de acceso",
+      "variant": "security"
+    },
+    {
+      "id": "turns",
+      "from": "web",
+      "to": "api",
+      "label": "Conversaciones y turnos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "stream",
+      "from": "api",
+      "to": "web",
+      "label": "Respuestas en streaming",
+      "variant": "emphasis"
+    }
+  ]
+}
