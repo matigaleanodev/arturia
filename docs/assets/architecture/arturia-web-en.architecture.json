@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How the Arturia web client fits",
+    "locale": "en",
+    "output": "arturia-web-en.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "hosting",
+      "type": "cloud",
+      "label": "Static hosting",
+      "sublabel": "S3 + CloudFront"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Arturia web client",
+      "sublabel": "Angular SPA · this repository"
+    },
+    {
+      "id": "cognito",
+      "type": "security",
+      "label": "Amazon Cognito",
+      "sublabel": "Hosted UI with PKCE"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Arturia API",
+      "sublabel": "REST + SSE"
+    }
+  ],
+  "connections": [
+    {
+      "id": "serve",
+      "from": "hosting",
+      "to": "web",
+      "label": "Build + /config.json"
+    },
+    {
+      "id": "signin",
+      "from": "web",
+      "to": "cognito",
+      "label": "Sign in",
+      "variant": "security"
+    },
+    {
+      "id": "token",
+      "from": "cognito",
+      "to": "web",
+      "label": "Access token",
+      "variant": "security"
+    },
+    {
+      "id": "turns",
+      "from": "web",
+      "to": "api",
+      "label": "Conversations and turns",
+      "variant": "emphasis"
+    },
+    {
+      "id": "stream",
+      "from": "api",
+      "to": "web",
+      "label": "Streamed replies",
+      "variant": "emphasis"
+    }
+  ]
+}
